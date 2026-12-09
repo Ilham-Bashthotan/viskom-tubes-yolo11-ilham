@@ -1,0 +1,8 @@
+path: data/AlphaDent-4class
+train: images/train
+val: images/valid
+names:
+  0: Abrasion
+  1: Filling
+  2: Crown
+  3: Caries

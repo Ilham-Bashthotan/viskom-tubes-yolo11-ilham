@@ -1,0 +1,61 @@
+{
+  "source": "/mnt/SharedData/Documents/coding/python/viskom tubes yolo v11/data/AlphaDent-original",
+  "derived": "/mnt/SharedData/Documents/coding/python/viskom tubes yolo v11/data/AlphaDent-4class",
+  "image_storage": "hard links to original images (same filesystem)",
+  "images": {
+    "train": 1237,
+    "valid": 83,
+    "test": 135
+  },
+  "patients": {
+    "train": 271,
+    "valid": 22
+  },
+  "patient_overlap": 0,
+  "original_objects": {
+    "train:0": 5957,
+    "train:1": 2187,
+    "train:2": 570,
+    "train:3": 742,
+    "train:4": 1026,
+    "train:5": 474,
+    "train:6": 43,
+    "train:7": 981,
+    "train:8": 52,
+    "valid:0": 409,
+    "valid:1": 186,
+    "valid:2": 19,
+    "valid:3": 62,
+    "valid:4": 73,
+    "valid:5": 33,
+    "valid:6": 4,
+    "valid:7": 81,
+    "valid:8": 5
+  },
+  "mapped_objects": {
+    "train:0": 5939,
+    "train:1": 2187,
+    "train:2": 570,
+    "train:3": 3305,
+    "valid:0": 408,
+    "valid:1": 186,
+    "valid:2": 19,
+    "valid:3": 258
+  },
+  "invalid_polygons_dropped": 32,
+  "empty_labels_after_conversion": {
+    "train": 0,
+    "valid": 0
+  },
+  "class_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 3
+  }
+}
