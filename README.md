@@ -13,22 +13,26 @@ Eksperimen Ilham untuk segmentasi instans empat kelas AlphaDent: Abrasion, Filli
 
 Dataset, environment Python, bobot, checkpoint, hasil run, log, dan PDF unduhan sengaja diabaikan oleh Git. Unduh [AlphaDent](https://zenodo.org/records/16582489) sendiri dan letakkan arsipnya sebagai `dataset.zip`. Arsip asli dipertahankan; skrip konversi membuat salinan empat kelas di `data/` menggunakan hard link. Lihat [panduan](docs/02-panduan-dan-laporan-progres-ilham-yolo11.md) sebelum menjalankan konversi dan training.
 
-## Menjalankan pada laptop Intel Arc yang sudah disiapkan
+## Hasil utama
+
+Run `I-03-xpu` selesai **100 epoch dalam 9,124 jam** pada 10 Desember 2026. Validasi akhir `best.pt` pada 83 gambar memberi **mask mAP50–95 0,446** dan **box mAP50–95 0,495**. Kelas Caries memiliki mask AP50 0,340, mask AP50–95 0,107, dan recall mask 0,299. Lihat [ringkasan lengkap](reports/I-03-xpu-summary.md), [CSV per epoch](reports/I-03-xpu-results.csv), dan [kurva training](reports/I-03-xpu-results.png). Angka ini berasal dari **validasi**, bukan test resmi.
+
+## Menjalankan run baru pada laptop Intel Arc yang sudah disiapkan
 
 Jalankan dari root proyek dengan environment `.venv-xpu` yang berisi PyTorch XPU dan Ultralytics. Pada laptop yang diuji, konfigurasi training adalah `yolo11s-seg.pt`, `imgsz=640`, `batch=2`, `epochs=100` maksimum, `patience=20`, dan `seed=42`.
 
 ```bash
 set -o pipefail
 mkdir -p runs
-.venv-xpu/bin/python -u src/run_baseline_xpu.py --full --run-id I-03-xpu 2>&1 | tee runs/I-03-xpu.log
+.venv-xpu/bin/python -u src/run_baseline_xpu.py --full --run-id I-04-xpu 2>&1 | tee runs/I-04-xpu.log
 ```
 
-Jika run sudah menyimpan `runs/segment/runs/I-03-xpu/weights/last.pt`, lanjutkan setelah proses lama berhenti:
+Jika run baru sudah menyimpan `runs/segment/runs/I-04-xpu/weights/last.pt`, lanjutkan setelah proses lama berhenti:
 
 ```bash
-.venv-xpu/bin/python -u src/run_baseline_xpu.py --resume --run-id I-03-xpu 2>&1 | tee -a runs/I-03-xpu.log
+.venv-xpu/bin/python -u src/run_baseline_xpu.py --resume --run-id I-04-xpu 2>&1 | tee -a runs/I-04-xpu.log
 ```
 
-Percobaan `I-02-xpu` pada 9 Desember 2026 terputus sebelum checkpoint pertama. Jangan menganggap log atau folder run parsial sebagai hasil akhir. Nama run berikutnya perlu dibedakan dan dicatat di laporan.
+Percobaan `I-02-xpu` pada 9 Desember 2026 terputus sebelum checkpoint pertama. `I-03-xpu` sudah selesai, sehingga jangan menjalankannya lagi dengan `--resume`. Gunakan ID baru untuk eksperimen berikutnya dan catat di laporan.
 
 Sumber: [dataset AlphaDent](https://zenodo.org/records/16582489), [kode penulis AlphaDent](https://github.com/ZFTurbo/AlphaDent), [YOLO11 Ultralytics](https://docs.ultralytics.com/models/yolo11/), dan [PyTorch XPU](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html). Proyek ini merupakan implementasi eksperimen lokal, bukan salinan kode training AlphaDent.
